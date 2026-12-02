@@ -12,7 +12,7 @@ permissions:
 jobs:
   build-ui:
     name: Build UI
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -34,7 +34,7 @@ jobs:
 
   build-server:
     name: Build server ${{ matrix.goos }}/${{ matrix.goarch }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -79,7 +79,7 @@ jobs:
 
   ui-tests:
     name: UI tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -116,7 +116,10 @@ jobs:
         include:
           - goos: linux
             goarch: amd64
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
+          - goos: linux
+            goarch: arm64
+            runner: ubuntu-24.04-arm
           - goos: windows
             goarch: amd64
             runner: windows-latest
@@ -125,7 +128,7 @@ jobs:
             runner: macos-15-intel
           - goos: darwin
             goarch: arm64
-            runner: macos-14
+            runner: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -147,15 +150,11 @@ jobs:
 
   server-tests-linux-arm:
     name: Server tests linux/${{ matrix.goarch }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
         include:
-          - goarch: arm64
-            arch: aarch64
-            go_archive_arch: arm64
-            platform: linux/arm64/v8
           - goarch: arm
             arch: armv7
             go_archive_arch: armv6l
@@ -169,7 +168,6 @@ jobs:
         with:
           arch: ${{ matrix.arch }}
           distro: ubuntu22.04
-          githubToken: ${{ github.token }}
           dockerRunArgs: |
             --platform ${{ matrix.platform }}
           install: |
