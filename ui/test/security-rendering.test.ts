@@ -64,6 +64,30 @@ describe('rich content boundaries', () => {
     expect(div.querySelector('script,iframe,style,[href]')).toBeNull();
   });
 
+  it('keeps only recognised video embeds when allowed, sandboxed and canonicalised', () => {
+    const html = sanitizeHtml(
+      '<iframe src="https://www.youtube.com/watch?v=fO9e9jnhYK8&t=30s" allow="autoplay; camera; encrypted-media" allowfullscreen onload="bad()" name="x"></iframe>' +
+      '<iframe src="https://www.youtube.com/embed/fO9e9jnhYK8"></iframe>' +
+      '<iframe src="https://player.vimeo.com/video/123456"></iframe>' +
+      '<iframe src="https://example.com/embed/fO9e9jnhYK8"></iframe>' +
+      '<iframe src="http://www.youtube.com/embed/fO9e9jnhYK8"></iframe>' +
+      '<iframe src="javascript:alert(1)"></iframe>' +
+      '<iframe srcdoc="<script>bad()</script>"></iframe>',
+      { allowVideoEmbeds: true },
+    );
+    const div = document.createElement('div'); div.innerHTML = html;
+    const frames = Array.from(div.querySelectorAll('iframe'));
+    expect(frames.map(f => f.getAttribute('src'))).toEqual([
+      'https://www.youtube.com/embed/fO9e9jnhYK8?start=30',
+      'https://www.youtube.com/embed/fO9e9jnhYK8',
+      'https://player.vimeo.com/video/123456',
+    ]);
+    expect(frames[0].getAttribute('allow')).toBe('autoplay; encrypted-media');
+    expect(frames[0].hasAttribute('allowfullscreen')).toBe(true);
+    expect(frames[0].getAttribute('sandbox')).toBe('allow-scripts allow-same-origin allow-presentation allow-popups');
+    expect(div.querySelector('[onload],[srcdoc],iframe[name]')).toBeNull();
+  });
+
   it('sanitizes SVG from saved JSON as well as files', () => {
     const source = '<rect width="10" height="10" onload="bad()"/><script>bad()</script><set attributeName="href" to="javascript:bad()"/>';
     const cfg = normalizeSvgDiagramConfig({ templateSvg: { viewBox: '0 0 20 20', content: source } });

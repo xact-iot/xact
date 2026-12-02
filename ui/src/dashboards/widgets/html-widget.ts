@@ -141,7 +141,7 @@ export class HtmlWidget extends BaseComponent {
     const content = this.querySelector<HTMLElement>('.html-widget-content');
     if (!content) return;
     const html = this.resolveHtml();
-    content.innerHTML = sanitizeHtml(html);
+    content.innerHTML = sanitizeHtml(html, { allowVideoEmbeds: true });
     const isStarterWelcome = html.includes('Welcome to XACT') &&
       html.includes('standard dashboard with a single HTML widget');
     content.classList.toggle('html-widget-content--welcome', isStarterWelcome);
