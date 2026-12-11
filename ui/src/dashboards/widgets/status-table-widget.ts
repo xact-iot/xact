@@ -629,7 +629,14 @@ export class StatusTableWidget extends BaseComponent {
   private shouldSubscribeTag(path: string): boolean {
     const store = getMirrorStore();
     const basePath = store.baseTagPath(path);
-    return !!basePath && store.getNodeType(basePath) !== 'unknown';
+    if (!basePath) return false;
+    if (store.getNodeType(basePath) !== 'unknown') return true;
+    // The mirror tree is loaded lazily, so on a fresh page load the tag's
+    // branch is usually not present yet. Only skip when the parent is known
+    // and the tag is genuinely missing from it; otherwise subscribe and let the
+    // store hydrate the value over REST.
+    const parentPath = basePath.split('.').slice(0, -1).join('.');
+    return !parentPath || store.getNodeType(parentPath) === 'unknown';
   }
 
   private formatCell(row: RowDef, col: ColumnDef, value: any): { html: string; units: string } {
