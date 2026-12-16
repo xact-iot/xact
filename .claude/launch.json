@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "xact-server",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd server && STATIC_SERVE_MODE=server ./bin/xact"
+      ],
+      "port": 8080,
+      "url": "http://localhost:8080"
+    }
+  ]
+}

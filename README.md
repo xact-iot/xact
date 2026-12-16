@@ -53,6 +53,7 @@ XACT is an industrial IoT platform designed for real-time monitoring, data acqui
 
 ## 1. Preview
 
+- **Video introduction:** [View video](https://xact.twilightparadox.com/xact-tutorial/xact-explainer.mp4)
 - **Screen shots:** [View screenshots](screenshots/README.md)
 - **Demo Website:** [XACT demo](https://xact.twilightparadox.com)
 
