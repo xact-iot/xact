@@ -126,9 +126,12 @@ jobs:
           - goos: darwin
             goarch: amd64
             runner: macos-15-intel
-          - goos: darwin
-            goarch: arm64
-            runner: macos-15
+          # darwin/arm64 is disabled for now: GitHub's macOS arm64 runners
+          # are short of capacity and jobs fail with "not acquired by Runner".
+          # The darwin/arm64 build job still cross-compiles it. Restore with:
+          # - goos: darwin
+          #   goarch: arm64
+          #   runner: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v7
