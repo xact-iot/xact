@@ -142,18 +142,27 @@ PostgreSQL data is stored in the host directory configured by `POSTGRES_DATA_DIR
 
 ### 2.3. Windows
 
-Download the Windows archive. The Windows package is xact-windows-amd64-<version>.zip. Replace `<version>` with the release you need.
+Download the Windows archive. The Windows package is xact-windows-amd64-`<version>`.zip. Replace `<version>` with the release you need.
+
+The commands below are for **Windows PowerShell**, which is part of Windows 10 and 11. They do not work in the old Command Prompt (`cmd.exe`). To open PowerShell, press the Windows key, type `PowerShell`, and select **Windows PowerShell**. Administrator rights are not needed.
+
+Type or paste the commands one line at a time and press Enter after each. They assume the archive is in your `Downloads` folder. They create an `xact` folder in your user folder (for example `C:\Users\<you>\xact`), copy the archive there and unpack it:
 
 ```powershell
+Set-Location "$env:USERPROFILE\Downloads"
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\xact"
 Copy-Item .\xact-windows-amd64-<version>.zip "$env:USERPROFILE\xact\"
 Set-Location "$env:USERPROFILE\xact"
 Expand-Archive .\xact-windows-amd64-<version>.zip -DestinationPath . -Force
 ```
 
-```cmd
-start.bat
+Then start XACT from the same PowerShell window:
+
+```powershell
+.\start.bat
 ```
+
+PowerShell needs the leading `.\` to run a program from the current folder. You can also start XACT by double-clicking `start.bat` in File Explorer. In either case, keep the window open while XACT is running; closing it, or pressing Ctrl+C in it, stops the server. Windows may ask whether to allow `xact.exe` through the firewall. Allow it on private networks if other computers need to reach XACT.
 
 Open the system at `http://localhost:8080/xact/`, or from another browser on the same trusted local network at `http://<server-host>:8080/xact/`.
 
